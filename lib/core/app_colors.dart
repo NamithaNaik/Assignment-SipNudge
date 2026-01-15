@@ -35,6 +35,15 @@ class AppColors {
     Color(0xFF131313),
   ],
 );
+   static const LinearGradient areaBackgroundColor = LinearGradient(
+      begin: Alignment.topCenter,
+  end: Alignment.bottomCenter,
+  colors: [
+    Color(0xFF0085FF),
+    Color(0xFF2D6497),
+  ],
+  stops: [0.50,0.0]
+   );
  static const LinearGradient navBorderColor = LinearGradient(
   begin: Alignment.topLeft,
   end: Alignment.topRight,
@@ -47,10 +56,13 @@ static const LinearGradient water = LinearGradient(
   begin: Alignment.bottomRight,
   end: Alignment.bottomLeft,
   colors: [
-     Color(0xFF104B80),
+      Color(0xFF104B80),
+    Color(0xFF104B80),
+    
     Color(0xFF8EC6F9),
    
   ],
+  stops: [0.40,0.0,1]
 );
 
 

@@ -25,8 +25,7 @@ class HydrationChart extends StatelessWidget {
       height: 380.h,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(15.r),
-            color: AppColors.hydrationSourceCard,
-
+        color: Colors.white.withOpacity(0.05),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.25),
@@ -191,8 +190,8 @@ class HydrationChart extends StatelessWidget {
             sideTitles: SideTitles(
               showTitles: true,
               getTitlesWidget: (value, meta) => _leftTitles(value, meta),
-              interval: 1,
-              reservedSize: 40.w,
+              interval: 0.5,
+              reservedSize: 50.w,
             ),
           ),
           topTitles: const AxisTitles(
@@ -272,7 +271,7 @@ class HydrationChart extends StatelessWidget {
               showTitles: true,
               getTitlesWidget: (value, meta) =>
                   _bottomTitles(value, meta, state),
-              reservedSize: 30,
+              reservedSize: 30.w,
             ),
           ),
           leftTitles: AxisTitles(
@@ -280,7 +279,7 @@ class HydrationChart extends StatelessWidget {
               showTitles: true,
               getTitlesWidget: (value, meta) => _leftTitles(value, meta),
               interval: 0.5,
-              reservedSize: 40,
+              reservedSize: 50.w,
             ),
           ),
           rightTitles: const AxisTitles(
@@ -315,8 +314,8 @@ class HydrationChart extends StatelessWidget {
               show: true,
               gradient: LinearGradient(
                 colors: [
-                  AppColors.waterBlue.withOpacity(0.5),
-                  AppColors.waterBlue.withOpacity(0.0),
+                  Color(0xFF0085FF).withOpacity(0.5),
+                  Color(0xFF2D6497).withOpacity(0.0),
                 ],
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
@@ -398,8 +397,9 @@ class _TriangleClipper extends CustomClipper<Path> {
 
 class _BarPinTooltip extends StatelessWidget {
   final double value;
+  final bool showPercentage;
 
-  const _BarPinTooltip({required this.value});
+  const _BarPinTooltip({required this.value, this.showPercentage = true});
 
   @override
   Widget build(BuildContext context) {
@@ -428,7 +428,9 @@ class _BarPinTooltip extends StatelessWidget {
                 color: AppColors.colorWhite,
               ),
               child: Text(
-                "${((value / 2.5) * 100).toInt()}%",
+                showPercentage
+                    ? "${((value / 2.5) * 100).toInt()}%"
+                    : "${value.toStringAsFixed(2)}L",
                 style: TextStyle(
                   color: AppColors.toolTipTextColor,
                   fontWeight: FontWeight.w700,
@@ -483,7 +485,7 @@ class _BarTooltipOverlay extends StatelessWidget {
             children: [
               Positioned(
                 left: centerX - 30.w,
-                top: barTop - 60.h,
+                top: barTop - 40.h,
                 child: _BarPinTooltip(value: value),
               ),
             ],
@@ -539,7 +541,10 @@ class _LineTooltipOverlay extends StatelessWidget {
               Positioned(
                 left: dx - 30.w, // half tooltip width
                 top: dy - 65.h,  // above the point
-                child: _BarPinTooltip(value: value),
+                child: _BarPinTooltip(
+                  value: value,
+                  showPercentage: false, // Show Liters for Area Chart
+                ),
               ),
             ],
           );

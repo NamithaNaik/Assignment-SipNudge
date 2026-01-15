@@ -16,6 +16,14 @@ class HydrationSourceCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.hydrationSourceCard,
         borderRadius: BorderRadius.circular(24.r),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.25),
+            offset: Offset(4.w, 4.h),
+            blurRadius: 4.r,
+            spreadRadius: 0,
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
